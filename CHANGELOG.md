@@ -1,3 +1,26 @@
+## 0.2.0
+
+**QA Date Simulation**
+- `TapakSimulatedDateConfig` — configure how a simulated date is injected into outgoing requests (`headerName`, `queryParamName`, custom `format`)
+- `TapakStore.instance.simulatedDate` / `simulatedDateConfig` — set a simulated date once and apply it to every outgoing request without modifying the device clock
+- `TapakInterceptor` (Dio) injects the simulated date into headers and/or query parameters
+- `TapakHttpClient` (`http`) injects the simulated date into headers (`queryParamName` is skipped because `http.BaseRequest.url` is immutable after construction)
+- Inspector UI: `QA Tools` entry in the `⋮` menu with a date/time picker bottom sheet, amber dot indicator on the menu item, and an active-simulation banner with one-tap clear
+
+**Performance**
+- Truncated `BodyViewer` display at 8,000 characters to prevent UI freezes on large responses (the copy button still copies the full body)
+- Skipped JSON syntax highlighting for bodies over 10,000 characters and avoided full `jsonDecode` checks on rebuilds
+- Deferred response tab formatting in `TapakDetailScreen` to a post-frame callback with `AutomaticKeepAliveClientMixin` to keep tab switching smooth
+
+**API & Dependencies**
+- Replaced `ThemeMode` with `TapakThemeMode` for `TapakStore.inspectorThemeMode` to decouple `TapakStore` from `package:flutter/material.dart`
+- Updated dependency constraints in `pubspec.yaml` to `dio: ^5.11.1` and `http: ^1.6.0`
+- Added pub.dev `topics` (`network`, `logging`, `inspector`, `interceptor`, `http`) to `pubspec.yaml`
+
+**Documentation**
+- Added `tapak-agent.md` guide covering HTTP logging, `TapakLog`, QA date simulation, replay, HAR export, and runtime controls
+- Expanded `README.md` with QA Date Simulation & Request Replay sections, compatibility/feature tables, and screenshots
+
 ## 0.1.0
 
 Initial release.
