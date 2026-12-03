@@ -20,6 +20,7 @@ Inspired by [Alice](https://github.com/jhomlala/alice) and [Chucker](https://git
 
 | Tapak Version | Flutter | Dart SDK | Dio | http |
 |---------------|---------|----------|-----|------|
+| 0.2.x | ≥3.0.0 | ≥3.5.0 | ^5.2.0 | ^1.0.0 |
 | 0.1.x | ≥3.0.0 | ≥3.0.0 | ^5.0.0 | ^1.0.0 |
 
 ---
@@ -164,7 +165,7 @@ TapakStore.instance.simulatedDateConfig = const TapakSimulatedDateConfig(
 
 ```yaml
 dependencies:
-  tapak: ^0.1.0
+  tapak: ^0.2.2
 ```
 
 ### 2. Add interceptor

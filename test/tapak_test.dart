@@ -1,8 +1,8 @@
-import 'dart:ui' show Color;
 import 'dart:convert';
 
-
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tapak/src/ui/widgets/body_viewer.dart';
 import 'package:tapak/tapak.dart';
 
 // ---------------------------------------------------------------------------
@@ -574,6 +574,28 @@ void main() {
       expect(replayed.isReplayed, isTrue);
       expect(replayed.method, original.method);
       expect(replayed.uri, original.uri);
+    });
+  });
+
+  // =========================================================================
+  // BodyViewer
+  // =========================================================================
+  group('BodyViewer', () {
+    testWidgets('renders syntax-highlighted JSON without RangeError',
+        (tester) async {
+      const jsonBody =
+          '{\n  "id": 123,\n  "active": true,\n  "note": "quoted \\"text\\" & \\\\slash",\n  "extra": null\n}';
+
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(
+            body: BodyViewer(body: jsonBody),
+          ),
+        ),
+      );
+
+      expect(tester.takeException(), isNull);
+      expect(find.byType(RichText), findsWidgets);
     });
   });
 }

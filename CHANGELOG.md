@@ -1,3 +1,11 @@
+## 0.2.2
+
+**Bug Fixes**
+- Fixed `RangeError: Value not in range` in `BodyViewer` JSON syntax highlighting caused by an unescaped bracket in the string-matching regex (`[^"\\]|\\.`)
+
+**Dependencies**
+- Widened dependency constraints in `pubspec.yaml` to `dio: ^5.2.0` and `http: ^1.0.0` for broader compatibility
+
 ## 0.2.0
 
 **QA Date Simulation**
