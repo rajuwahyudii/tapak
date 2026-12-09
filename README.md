@@ -165,7 +165,7 @@ TapakStore.instance.simulatedDateConfig = const TapakSimulatedDateConfig(
 
 ```yaml
 dependencies:
-  tapak: ^0.2.2
+  tapak: ^0.2.3
 ```
 
 ### 2. Add interceptor
