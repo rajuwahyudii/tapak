@@ -1,3 +1,8 @@
+## 0.2.3
+
+**Bug Fixes**
+- Fixed a `HeroController` assertion when `TapakOverlay` is placed inside `MaterialApp.builder`: the inspector's nested `Navigator` is now wrapped in `HeroControllerScope.none` so it no longer shares the app's `HeroController`
+
 ## 0.2.2
 
 **Bug Fixes**

@@ -342,10 +342,17 @@ class _InspectorOverlay extends StatelessWidget {
                 ? ThemeData.dark(useMaterial3: true)
                 : ThemeData.light(useMaterial3: true),
             child: Material(
-              child: Navigator(
-                key: navKey,
-                onGenerateRoute: (_) => MaterialPageRoute(
-                  builder: (_) => TapakInspectorScreen(onClose: onClose),
+              // The overlay usually sits inside MaterialApp.builder, where the
+              // app's HeroController is already attached to the root
+              // Navigator. Sharing it with this nested Navigator triggers a
+              // "HeroController ... is already subscribed" assertion, so opt
+              // out of hero animations here.
+              child: HeroControllerScope.none(
+                child: Navigator(
+                  key: navKey,
+                  onGenerateRoute: (_) => MaterialPageRoute(
+                    builder: (_) => TapakInspectorScreen(onClose: onClose),
+                  ),
                 ),
               ),
             ),
