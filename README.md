@@ -141,6 +141,22 @@ TapakStore.instance.simulatedDateConfig = const TapakSimulatedDateConfig(
 
 ---
 
+## 🚧 Coming Soon
+
+Planned for upcoming releases:
+
+- [ ] ✏️ **Edit & Resend** — change URL, headers, or body before replaying a request
+- [ ] 🎭 **Response Mocking** — force a status code, delay, or custom body for any endpoint
+- [ ] 🔒 **Sensitive Header Redaction** — mask `Authorization`, cookies, and API keys in the UI, console, and exports
+- [ ] 📁 **Share / Save to File** — export HAR or JSON as a file instead of only the clipboard
+- [ ] 💾 **Persistent History** (opt-in) — keep requests across app restarts and crashes
+- [ ] 🔌 **More Clients** — Chopper, GraphQL, and Dart's built-in `HttpClient`
+- [ ] 📊 **Stats & Status Filter** — error count, slowest requests, filter by status code
+
+Have a feature request? [Open an issue](https://github.com/rajuwahyudii/tapak/issues).
+
+---
+
 ## 📸 Screenshots
 
 <p align="center">
