@@ -1,4 +1,4 @@
-## Unreleased
+## 0.3.0
 
 **Copy as cURL**
 - `CurlExporter.toCurl(tx)` — turns any captured request into a ready-to-run, shell-safe `curl` command (headers, JSON/string/byte bodies, Dio `FormData` as `-F` fields)
