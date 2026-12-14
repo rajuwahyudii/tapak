@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../curl/curl_exporter.dart';
 import '../har/har_exporter.dart';
 import '../model/http_transaction.dart';
 import '../store/tapak_store.dart';
@@ -609,6 +610,24 @@ class _ReplaySheet extends StatelessWidget {
                 icon: const Icon(Icons.replay),
                 label: const Text('Replay request'),
                 onPressed: () => Navigator.pop(context, true),
+              ),
+            ),
+            const SizedBox(height: 8),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                icon: const Icon(Icons.terminal),
+                label: const Text('Copy as cURL'),
+                onPressed: () {
+                  final messenger = ScaffoldMessenger.of(context);
+                  Clipboard.setData(
+                    ClipboardData(text: CurlExporter.toCurl(tx)),
+                  );
+                  Navigator.pop(context, false);
+                  messenger.showSnackBar(
+                    const SnackBar(content: Text('cURL copied to clipboard.')),
+                  );
+                },
               ),
             ),
             const SizedBox(height: 8),

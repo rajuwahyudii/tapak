@@ -22,6 +22,7 @@
 library;
 
 export 'src/client/tapak_http_client.dart';
+export 'src/curl/curl_exporter.dart';
 export 'src/har/har_exporter.dart';
 export 'src/interceptor/tapak_interceptor.dart';
 export 'src/logger/tapak_log.dart';

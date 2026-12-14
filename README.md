@@ -131,6 +131,7 @@ TapakStore.instance.simulatedDateConfig = const TapakSimulatedDateConfig(
 | 🪄 **iOS-style Overlay** | ✅ | ✅ | Draggable frosted-glass button with animations |
 | 🎨 **Custom Button Color** | ✅ | ✅ | Set any colour for the overlay button |
 | 📤 **HAR Export** | ✅ | ✅ | Export requests as HAR 1.2 |
+| 🖇️ **Copy as cURL** | ✅ | ✅ | Copy any request as a ready-to-run `curl` command |
 | 🔄 **Request Replay** | ✅ | ✅ | Re-run any request for QA testing |
 | 🕐 **Date Simulation** | ✅ | ✅* | Inject simulated date for QA testing |
 | 🔢 **Binary Decoding** | ✅ | ✅ | `List<int>` responses decoded to UTF-8 |
