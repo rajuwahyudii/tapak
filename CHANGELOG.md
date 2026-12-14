@@ -1,3 +1,10 @@
+## Unreleased
+
+**Copy as cURL**
+- `CurlExporter.toCurl(tx)` — turns any captured request into a ready-to-run, shell-safe `curl` command (headers, JSON/string/byte bodies, Dio `FormData` as `-F` fields)
+- `redactHeaders: true` masks `Authorization`, `Cookie`, `X-Api-Key` and similar headers before sharing
+- Inspector UI: **Copy as cURL** in the detail screen `⋮` menu and in the long-press request sheet
+
 ## 0.2.3
 
 **Bug Fixes**

@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../curl/curl_exporter.dart';
 import '../har/har_exporter.dart';
 import '../model/http_transaction.dart';
 import '../replay/tapak_replayer.dart';
@@ -9,7 +10,7 @@ import 'widgets/method_badge.dart';
 import 'widgets/status_badge.dart';
 import 'widgets/body_viewer.dart';
 
-enum _DetailAction { replay, exportHar }
+enum _DetailAction { replay, copyCurl, exportHar }
 
 /// Detail screen for a single [HttpTransaction].
 ///
@@ -56,10 +57,23 @@ class _TapakDetailScreenState extends State<TapakDetailScreen> {
     }
   }
 
+  Future<void> _copyCurl() async {
+    await Clipboard.setData(
+      ClipboardData(text: CurlExporter.toCurl(widget.transaction)),
+    );
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('cURL copied to clipboard.')),
+      );
+    }
+  }
+
   void _onMenuSelected(_DetailAction action) {
     switch (action) {
       case _DetailAction.replay:
         _replay();
+      case _DetailAction.copyCurl:
+        _copyCurl();
       case _DetailAction.exportHar:
         _exportHar();
     }
@@ -119,6 +133,13 @@ class _TapakDetailScreenState extends State<TapakDetailScreen> {
                       label: 'Replay request',
                     ),
                   ),
+                const PopupMenuItem(
+                  value: _DetailAction.copyCurl,
+                  child: _DetailMenuItem(
+                    icon: Icons.terminal,
+                    label: 'Copy as cURL',
+                  ),
+                ),
                 const PopupMenuItem(
                   value: _DetailAction.exportHar,
                   child: _DetailMenuItem(
