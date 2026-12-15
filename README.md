@@ -299,6 +299,28 @@ final har = HarExporter.toHarString(TapakStore.instance.transactions);
 final map = HarExporter.toHarMap(TapakStore.instance.transactions);
 ```
 
+### Copy as cURL
+
+Open any request → **⋮** menu → **Copy as cURL** (or long-press a request in the list). The clipboard gets a ready-to-run command you can paste into a terminal or send to your backend team.
+
+You can also build it in code:
+
+```dart
+import 'package:tapak/tapak.dart';
+
+final tx = TapakStore.instance.transactions.first;
+
+final cmd = CurlExporter.toCurl(tx);
+// curl -X POST 'https://api.example.com/login' \
+//   -H 'Content-Type: application/json' \
+//   --data-raw '{"user":"demo"}'
+
+// Mask Authorization, Cookie, X-Api-Key, ... before sharing publicly
+final safe = CurlExporter.toCurl(tx, redactHeaders: true);
+```
+
+Dio `FormData` is converted to `-F` fields; file parts use their filename (`-F 'file=@photo.jpg'`), so adjust the path before running.
+
 ### Request Replay (QA Simulation)
 
 Re-run any recorded request with one tap — perfect for QA testing and debugging.
@@ -497,6 +519,19 @@ HarExporter.toHarString(List<HttpTransaction> transactions)
 
 // Raw Map for custom serialisation
 HarExporter.toHarMap(List<HttpTransaction> transactions)
+```
+
+### CurlExporter
+
+```dart
+// Shell-safe curl command for one transaction
+CurlExporter.toCurl(HttpTransaction tx)
+
+// Replace sensitive header values with <redacted>
+CurlExporter.toCurl(tx, redactHeaders: true)
+
+// Custom list of headers to redact (lowercase names)
+CurlExporter.toCurl(tx, redactHeaders: true, sensitiveHeaders: {'x-token'})
 ```
 
 ### TapakPrinter

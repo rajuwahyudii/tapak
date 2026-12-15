@@ -1,5 +1,5 @@
 name: tapak
-description: "Flutter in-app HTTP inspector with request replay, HAR export, custom debug logger, draggable iOS-style overlay, syntax-highlighted body viewer, and formatted console logging."
+description: "Flutter in-app HTTP inspector for Dio and http: request replay, copy as cURL, HAR export, QA date simulation, draggable overlay, and syntax-highlighted body viewer."
 version: 0.3.0
 homepage: https://github.com/rajuwahyudii/tapak
 repository: https://github.com/rajuwahyudii/tapak
